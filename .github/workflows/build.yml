@@ -11,9 +11,17 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - run: mvn -B package
-        working-directory: WintersEnd
+      - name: Build
+        run: |
+          POM=$(find . -name pom.xml -not -path "*/target/*" | head -n1)
+          if [ -z "$POM" ]; then
+            echo "No pom.xml found in the repo. Files present:"
+            ls -R
+            exit 1
+          fi
+          echo "Building $POM"
+          mvn -B -f "$POM" package
       - uses: actions/upload-artifact@v4
         with:
           name: WintersEnd
-          path: WintersEnd/target/WintersEnd-1.0.0.jar
+          path: "**/target/WintersEnd-1.0.0.jar"
