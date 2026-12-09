@@ -12,7 +12,8 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: mvn -B package
+        working-directory: WintersEnd
       - uses: actions/upload-artifact@v4
         with:
           name: WintersEnd
-          path: target/WintersEnd-1.0.0.jar
+          path: WintersEnd/target/WintersEnd-1.0.0.jar
