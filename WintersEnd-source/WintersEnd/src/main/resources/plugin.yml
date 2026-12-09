@@ -1,0 +1,15 @@
+name: WintersEnd
+version: 1.0.0
+main: com.wintersend.WintersEndPlugin
+api-version: '1.21.11'
+description: Winter's End - a legendary frost axe.
+authors: [WintersEnd]
+commands:
+  wintersend:
+    description: Give yourself or another player Winter's End.
+    usage: /wintersend give [player]
+    aliases: [we]
+permissions:
+  wintersend.give:
+    description: Allows spawning Winter's End.
+    default: op
